@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo list</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body{
+            background: linear-gradient(to left ,rgb(181, 78, 241),rgb(237, 248, 237),rgb(181, 78, 241));
+            font-family: sans-serif;
+        }
+        .main{
+            width: 400px;
+            height: 400px;
+            background-color: #fdf5fd;
+            margin:  auto;
+            text-align: center;
+            padding-top: 50px;
+            border-radius: 10px;
+            padding-bottom: 5%;
+            box-shadow: 3px 3px 3px rgba(0,0,0,0.12);
+        }
+        .sec{
+            overflow-y: auto;
+            height: 300px;
+            padding-right: 1%;
+            margin-right: 10%;
+                       
+         
+        }
+        button{
+            color:#fdf5fd;
+            background-color: rgb(181, 78, 241);
+            text-decoration: none;
+            border: 0;
+            padding :4px;
+            border-radius: 2px;
+        }
+        .header{
+            float: right;
+            margin: 10px;
+            margin-top: 5px;
+            background-color: aliceblue;
+            border-radius: 5px;
+            padding: 5px;
+            padding-top :1px;
+            padding-bottom: 1px;
+            font-size: xx-small;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: right;
+            transition: 0.3 ease;
+             }
+             .header i{
+                font-size: 20px;
+             }
+             .header:hover{
+                background-color:rgb(181, 78, 241) ;
+                color: aliceblue;
+                transform: translateY(-2px);
+                cursor: pointer;
+                box-shadow: 3px 3px 3px rgb(121, 115, 115);
+             }
+             .list{
+                text-align: center;
+                margin-left: 10%;
+                font-size: 20px;
+             }
+             .buttons button{
+                margin-left: 5px;
+                background-color: rgb(181, 78, 241);
+                color: aliceblue;
+                border-radius: 5px;
+                padding: 2px;
+             }
+             
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Logout</h2>
+        <i class="bi bi-arrow-bar-right"></i>
+    </div>
+    <div class="main">
+        <h1>To-Do List</h1>
+        <input type="text" id="Enteredvalue" placeholder="Enter your work">
+        
+        <button onclick="store()">Add</button>
+        <button onclick="remove()">Allclear</button>
+        <div class="sec">
+        <div class="list"></div>
+        </div>
+    </div>
+    <script>
+    
+           function store() {
+    let value = document.getElementById('Enteredvalue').value;
+
+    if (value.trim() === "") {
+        alert("Please enter a task");
+        return;
+    }
+
+    let task = document.createElement("div");
+
+    task.innerHTML = `
+        <span>${value}</span>
+        <div class="buttons">
+            <button onclick="complete(this)">✔</button>
+            <button onclick="deleteTask(this)">❌</button>
+        </div>
+    `;
+
+    task.style.margin = "10px";
+    task.style.display = "flex";
+    task.style.justifyContent = "space-between";
+    task.style.alignItems = "center";
+    task.style.wordBreak = "break-word";
+    task.style.width = "80%";
+    task.style.margin = "10px 0";
+   
+
+    document.querySelector(".list").appendChild(task);
+
+    document.getElementById('Enteredvalue').value = "";
+}
+  function deleteTask(btn) {
+    btn.parentElement.parentElement.remove();
+}
+
+function complete(btn) {
+     let text = btn.parentElement.parentElement.querySelector("span");
+
+    text.style.textDecoration = "line-through";
+    text.style.color = "gray";
+}
+        function remove(){
+            document.getElementsByClassName('list')[0].innerHTML = "";
+        }
+    </script>
+</body>
+</html>
